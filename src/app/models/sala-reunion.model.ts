@@ -9,7 +9,7 @@ export class SalaReunion {
     public disponible: boolean = true,
     public enMantenimiento: boolean = false
   ) {
-    // Validaciones iniciales
+    
     if (this.capacidad <= 0) {
       throw new Error('La capacidad debe ser mayor a 0.');
     }
@@ -18,12 +18,12 @@ export class SalaReunion {
     }
   }
 
-  // Reglas de negocio
+  
   puedeReservar(): boolean {
     return this.disponible && !this.enMantenimiento;
   }
 
-  // Método para cambiar estado de mantenimiento
+  
   setEnMantenimiento(enMantenimiento: boolean): void {
     this.enMantenimiento = enMantenimiento;
     if (this.enMantenimiento) {

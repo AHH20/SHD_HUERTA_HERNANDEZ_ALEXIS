@@ -29,7 +29,7 @@
         <strong>{{ orden.obtenerEficiencia() }}</strong>
       </p>
 
-      <!-- Two-Way Binding directo -->
+      
       <label class="form-label">Nueva cantidad</label>
 
       <input type="number" class="form-control mb-2" [(ngModel)]="nuevaCantidad" name="nuevaCantidad" />
@@ -54,7 +54,7 @@
       </button>
 
       <button class="btn btn-danger me-2" (click)="finalizar(orden)">Finalizar</button>
-      <!-- Implementación del bloque de control dee flujo @if-->
+      
       @if (orden.mensaje) {
         <div class="alert alert-warning mt-3">
           {{ orden.mensaje }}

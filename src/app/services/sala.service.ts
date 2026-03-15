@@ -10,7 +10,7 @@ export class SalaService {
   private reservas: Reserva[] = [];
 
   constructor() {
-    // Inicializar con algunas salas de ejemplo
+    // Ejemploso
     this.agregarSala(new SalaReunion(1, 'Sala A', 10, 'Piso 1', true, false));
     this.agregarSala(new SalaReunion(2, 'Sala B', 20, 'Piso 2', true, false));
     this.agregarSala(new SalaReunion(3, 'Sala C', 5, 'Piso 1', true, false));
@@ -31,7 +31,7 @@ export class SalaService {
   crearReserva(idReserva: number, nombreUsuario: string, sala: SalaReunion, fecha: string, horaInicio: string, horaFin: string): Reserva {
     const nuevaReserva = new Reserva(idReserva, nombreUsuario, sala, fecha, horaInicio, horaFin);
     
-    // Verificar conflictos con reservas existentes
+    
     for (const reserva of this.reservas) {
       if (reserva.conflictoCon(nuevaReserva)) {
         throw new Error('Conflicto de horario con otra reserva.');

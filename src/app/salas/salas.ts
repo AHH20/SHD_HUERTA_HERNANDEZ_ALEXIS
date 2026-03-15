@@ -41,7 +41,7 @@ export class SalasComponent {
   crearReserva() {
     this.mensaje = '';
     try {
-      const salaSeleccionada = this.salas.find(s => s.idSala === this.nuevaReserva.salaId);
+     const salaSeleccionada = this.salas.find(s => s.idSala === +this.nuevaReserva.salaId);
       if (!salaSeleccionada) {
         throw new Error('Sala no encontrada.');
       }
@@ -54,9 +54,9 @@ export class SalasComponent {
         this.nuevaReserva.horaInicio,
         this.nuevaReserva.horaFin
       );
-      this.reservas = this.salaService.getReservas(); // actualizar lista
+      this.reservas = this.salaService.getReservas(); 
       this.mensaje = 'Reserva creada correctamente.';
-      // Limpiar formulario
+     
       this.nuevaReserva = { nombreUsuario: '', salaId: 0, fecha: '', horaInicio: '', horaFin: '' };
     } catch (error: any) {
       this.mensaje = error.message;
@@ -78,9 +78,9 @@ export class SalasComponent {
       const idSala = this.salas.length + 1;
       const sala = new SalaReunion(idSala, this.nuevaSala.nombreSala, this.nuevaSala.capacidad, this.nuevaSala.ubicacion, true, this.nuevaSala.enMantenimiento);
       this.salaService.agregarSala(sala);
-      this.salas = this.salaService.getSalas(); // actualizar lista
+      this.salas = this.salaService.getSalas(); 
       this.mensaje = 'Sala creada correctamente.';
-      // Limpiar formulario
+   
       this.nuevaSala = { nombreSala: '', capacidad: 0, ubicacion: '', enMantenimiento: false };
     } catch (error: any) {
       this.mensaje = error.message;

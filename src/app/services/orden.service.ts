@@ -8,7 +8,7 @@ export class OrdenService {
   private ordenes: OrdenProduccion[] = [];
 
   constructor() {
-    // Inicializar con algunas órdenes de ejemplo
+    
     this.agregarOrden(new OrdenProduccion(1, 'Producto A', 100, 200));
     this.agregarOrden(new OrdenProduccion(2, 'Producto B', 50, 150));
     this.agregarOrden(new OrdenProduccion(3, 'Producto C', 300, 400));
